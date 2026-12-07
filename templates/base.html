@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Bảo tàng Văn hóa các dân tộc Việt Nam - Thuyết minh đa giọng đọc{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-title">Bảo tàng</span>
+      </a>
+      <div class="header-actions">
+        {% block header_actions %}
+        <a href="/" class="header-link">Trang chủ</a>
+        <a href="/admin" class="header-link">Quản trị</a>
+        {% endblock %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Bảo tàng Văn hóa các dân tộc Việt Nam · Thái Nguyên</span>
+      <div class="footer-links">
+        <a href="/">Trang chủ</a>
+        <a href="/admin">Quản trị</a>
+        <span>Viettel AI TTS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    function showToast(msg, duration = 3200) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

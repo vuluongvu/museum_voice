@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Thuyết minh Hiện vật · Bảo tàng Văn hóa các dân tộc Việt Nam - Thái Nguyên{% endblock %}
+
+{% block head_extra %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="classic-layout">
+  <aside class="classic-sidebar">
+    <div class="sidebar-section">
+      <label for="searchInput" class="sidebar-heading" style="display:block;">Tìm hiện vật:</label>
+      <input type="search" id="searchInput" class="input" aria-label="Tìm kiếm hiện vật" />
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Quét mã QR tại tủ trưng bày</div>
+      <button type="button" class="btn btn-green" id="btnOpenScannerHero" style="width:100%; margin-bottom:8px;">Quét mã QR</button>
+      <label for="manualCodeInput" style="display:block; font-size:11.5px; color:var(--ink-muted); margin-bottom:3px;">Hoặc nhập mã hiện vật:</label>
+      <div style="display:flex; gap:4px;">
+        <input type="text" id="manualCodeInput" class="input" aria-label="Nhập mã hiện vật" />
+        <button type="button" class="btn btn-primary btn-sm" id="btnGoManualCode">Mở</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Phòng trưng bày</div>
+      <div class="chip-row" id="galleryChips">
+        <button type="button" class="chip active" data-gallery="all">Tất cả hiện vật</button>
+        {% for room in galleries %}
+        <button type="button" class="chip" data-gallery="{{ room }}">{{ room.split('–')[-1].replace('Nhóm ngôn ngữ', '').strip() }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+
+  <section class="classic-main" id="danh-sach-hien-vat">
+    <div class="box-header">
+      <h1>Danh mục hiện vật thuyết minh</h1>
+      <span style="font-size:11.5px; color:var(--ink-muted);" id="resultCountBadge">Đang hiển thị {{ total_artifacts }} hiện vật</span>
+    </div>
+
+    <div class="artifact-grid" id="artifactGrid">
+      {% for item in artifacts %}
+      <article class="artifact-card" data-gallery="{{ item.gallery_room }}" data-search="{{ (item.name ~ ' ' ~ item.code ~ ' ' ~ item.ethnic_group ~ ' ' ~ item.gallery_room ~ ' ' ~ item.short_desc)|lower }}">
+        <a href="/artifact/{{ item.slug }}" class="artifact-thumb">
+          <img src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy" />
+        </a>
+        <div class="artifact-body">
+          <h3><a href="/artifact/{{ item.slug }}">{{ item.name }}</a></h3>
+          <div class="artifact-ethnic-line">{{ item.ethnic_group }} · {{ item.gallery_room }} · Mã {{ item.code }}</div>
+          <p class="artifact-desc">{{ item.short_desc }}</p>
+          <div class="artifact-card-actions">
+            <a href="/artifact/{{ item.slug }}" class="btn btn-primary btn-sm">Nghe thuyết minh</a>
+            <button type="button" class="btn btn-outline btn-sm btn-show-qr" data-slug="{{ item.slug }}" data-name="{{ item.name }}" data-code="{{ item.code }}">Xem mã QR</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<!-- Modal Quét mã QR -->
+<div class="modal-backdrop" id="scannerModal" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3>Quét mã QR tại hiện vật</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseScanner">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div id="qrReaderBox" style="overflow:hidden; background:#1c1e21; min-height:220px;"></div>
+      <p id="scannerStatus" style="font-size:12px; color:var(--ink-muted); margin:10px 0 0;">
+        Hướng camera về phía mã QR bên cạnh hiện vật để mở trang thuyết minh.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Xem nhanh Mã QR của 1 hiện vật -->
+<div class="modal-backdrop" id="quickQrModal" aria-hidden="true">
+  <div class="modal-dialog" style="text-align:center;">
+    <div class="modal-header">
+      <h3 id="quickQrTitle">Mã QR hiện vật</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseQuickQr">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <p id="quickQrCodeText" class="badge badge-son" style="margin:0 0 10px;"></p>
+      <div style="display:flex; justify-content:center; margin-bottom:12px;">
+        <img id="quickQrImg" src="" alt="Mã QR hiện vật" style="width:260px; border:1px solid var(--border-input);" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <a id="quickQrDownloadFramed" href="#" class="btn btn-primary btn-sm">Tải thẻ QR</a>
+        <a id="quickQrOpenLink" href="#" class="btn btn-outline btn-sm">Mở trang hiện vật</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/home.js"></script>
+{% endblock %}

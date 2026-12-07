@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Quản trị Hệ thống · Bảo tàng Văn hóa các dân tộc Việt Nam{% endblock %}
+
+{% block header_actions %}
+<span style="color:var(--border-light);">Xin chào, {{ admin_username }}</span>
+<a href="/" class="header-link">Trang khách</a>
+<button type="button" class="header-link" id="btnLogout">Đăng xuất</button>
+{% endblock %}
+
+{% block content %}
+<div class="admin-top-bar">
+  <div>
+    <h1 style="font-size:18px; margin:0; color:var(--ink);">Bảng điều khiển Quản trị Thuyết minh</h1>
+    <p style="margin:2px 0 0; color:var(--ink-muted); font-size:12px;">
+      Quản lý hiện vật, giọng nữ 3 miền Bắc – Trung – Nam, bản ghi âm và mã QR.
+    </p>
+  </div>
+  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+    <a href="/admin/qr-print" target="_blank" class="btn btn-outline btn-sm">In bảng mã QR (A4)</a>
+    <button type="button" class="btn btn-green btn-sm" id="btnNewArtifact">+ Thêm hiện vật mới</button>
+  </div>
+</div>
+
+<div class="admin-tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="stats">Tổng quan &amp; Thống kê</button>
+  <button type="button" class="tab-btn" data-tab="artifacts">Quản lý hiện vật</button>
+  <button type="button" class="tab-btn" data-tab="qrcodes">Mã QR trưng bày</button>
+  <button type="button" class="tab-btn" data-tab="settings">Cài đặt Viettel AI &amp; Hệ thống</button>
+</div>
+
+<!-- Tab 1: Thống kê -->
+<section class="tab-panel active" id="tab-stats">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng số hiện vật</div>
+      <div class="kpi-value" id="kpiTotalArtifacts">--</div>
+      <div style="font-size:11.5px; color:var(--ink-muted);" id="kpiPublishedSub">Đang hiển thị công khai</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng lượt nghe thuyết minh</div>
+      <div class="kpi-value" id="kpiTotalListens">--</div>
+      <div style="font-size:11.5px; color:var(--ink-muted);">Thống kê theo giọng vùng miền</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tệp âm thanh đã lưu đệm</div>
+      <div class="kpi-value" id="kpiCachedAudio">--</div>
+      <div style="font-size:11.5px; color:var(--ink-muted);" id="kpiCustomAudioSub">Trong đó có 0 bản thu bảo tàng</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng lượt truy cập hiện vật</div>
+      <div class="kpi-value" id="kpiTotalViews">--</div>
+      <div style="font-size:11.5px; color:var(--ink-muted);">Từ quét QR &amp; tra cứu web</div>
+    </div>
+  </div>
+
+  <div class="stats-two-col">
+    <div class="card-panel-boxed">
+      <div class="box-header"><span>Tỷ lệ lựa chọn giọng 3 miền</span></div>
+      <div class="box-body">
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Miền Bắc (Hà Nội)</span><span id="statNorthCount">0 lượt</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barNorth" style="width:0%; background:#3B5998;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Miền Trung (Huế)</span><span id="statCentralCount">0 lượt</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barCentral" style="width:0%; background:#6D84B4;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Miền Nam (TP.HCM)</span><span id="statSouthCount">0 lượt</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barSouth" style="width:0%; background:#98A9CA;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel-boxed">
+      <div class="box-header"><span>Top 5 hiện vật được nghe nhiều nhất</span></div>
+      <div class="box-body">
+        <div id="topArtifactsList" style="display:grid; gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tab 2: Quản lý hiện vật -->
+<section class="tab-panel" id="tab-artifacts">
+  <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <input type="search" id="adminSearchInput" class="input" style="max-width:340px;" aria-label="Tìm hiện vật" />
+    <span class="badge badge-indigo" id="adminArtifactCount">0 hiện vật</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã / Ảnh</th>
+          <th>Tên hiện vật &amp; Dân tộc</th>
+          <th>Phòng trưng bày</th>
+          <th>Audio 3 miền</th>
+          <th>Trạng thái</th>
+          <th style="text-align:right;">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="adminArtifactTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Tab 3: Mã QR -->
+<section class="tab-panel" id="tab-qrcodes">
+  <div class="card-panel" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+    <div>
+      <strong>Đường dẫn gốc nhúng trong mã QR:</strong> <code id="qrBaseUrlPreview">...</code>
+      <div style="font-size:11.5px; color:var(--ink-muted);">Có thể đổi IP LAN hoặc tên miền trong tab Cài đặt Viettel AI &amp; Hệ thống.</div>
+    </div>
+    <a href="/admin/qr-print" target="_blank" class="btn btn-primary btn-sm">Mở trang in hàng loạt (A4)</a>
+  </div>
+  <div class="qr-admin-grid" id="qrAdminGrid"></div>
+</section>
+
+<!-- Tab 4: Cài đặt Viettel AI & Hệ thống -->
+<section class="tab-panel" id="tab-settings">
+  <div class="stats-two-col">
+    <div class="card-panel-boxed">
+      <div class="box-header"><span>Cấu hình Viettel AI Text-to-Speech</span></div>
+      <div class="box-body">
+        <form id="settingsForm" style="display:grid; gap:10px;">
+          <div class="form-field">
+            <label for="setViettelToken">Viettel AI Token <span id="viettelMask" style="font-weight:400; color:var(--ink-light);"></span></label>
+            <input type="password" id="setViettelToken" class="input" />
+            <small style="color:var(--ink-light); font-size:11px;">
+              Lấy Token tại <a href="https://viettelai.vn/dashboard/token" target="_blank" rel="noopener">viettelai.vn/dashboard/token</a>. Hệ thống tự lưu đệm MP3 sau lần đọc đầu tiên.
+            </small>
+          </div>
+
+          <div class="form-field">
+            <label for="setVoiceNorth">Giọng nữ Miền Bắc</label>
+            <select id="setVoiceNorth" class="input"></select>
+          </div>
+
+          <div class="form-field">
+            <label for="setVoiceCentral">Giọng nữ Miền Trung</label>
+            <select id="setVoiceCentral" class="input"></select>
+          </div>
+
+          <div class="form-field">
+            <label for="setVoiceSouth">Giọng nữ Miền Nam</label>
+            <select id="setVoiceSouth" class="input"></select>
+            <small style="color:var(--ink-light); font-size:11px;">
+              Mặc định: Thảo Chi · Mai Ngọc · Thùy Dung (nhịp đọc 0.95x).
+            </small>
+          </div>
+
+          <div class="form-field">
+            <label for="setBaseUrl">URL gốc cho mã QR (BASE_URL)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="setBaseUrl" class="input" />
+              <button type="button" class="btn btn-outline btn-sm" id="btnUseLanIp">Dùng IP LAN</button>
+            </div>
+            <small style="color:var(--ink-light); font-size:11px;" id="lanIpHint">Gợi ý IP LAN: ...</small>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+            <button type="button" class="btn btn-outline" id="btnClearCache">Xóa cache MP3 tự sinh</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card-panel-boxed">
+      <div class="box-header"><span>Kiểm tra nhanh giọng Viettel AI 3 miền</span></div>
+      <div class="box-body" style="display:grid; gap:10px;">
+        <div class="form-field">
+          <label for="testText">Câu văn bản thử nghiệm</label>
+          <textarea id="testText" class="input" style="min-height:80px;">Chào mừng quý khách đến tham quan Bảo tàng Văn hóa các dân tộc Việt Nam tại Thái Nguyên.</textarea>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm btn-test-tts" data-region="north">Nghe thử Miền Bắc</button>
+          <button type="button" class="btn btn-outline btn-sm btn-test-tts" data-region="central">Nghe thử Miền Trung</button>
+          <button type="button" class="btn btn-outline btn-sm btn-test-tts" data-region="south">Nghe thử Miền Nam</button>
+        </div>
+        <div id="testTtsStatus" style="font-size:12px; color:var(--ink-muted);"></div>
+        <audio id="testTtsAudio" controls style="width:100%; display:none;"></audio>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Thêm / Sửa hiện vật -->
+<div class="modal-backdrop" id="artifactFormModal" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-header">
+      <h3 id="artifactModalTitle">Thêm hiện vật mới</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseArtifactModal">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <form id="artifactForm" class="form-grid">
+        <input type="hidden" id="artId" />
+        <div class="form-field">
+          <label for="artCode">Mã kiểm kê *</label>
+          <input type="text" id="artCode" class="input" required />
+        </div>
+        <div class="form-field">
+          <label for="artSlug">Đường dẫn URL (Slug, bỏ trống tự tạo)</label>
+          <input type="text" id="artSlug" class="input" />
+        </div>
+        <div class="form-field full">
+          <label for="artName">Tên hiện vật *</label>
+          <input type="text" id="artName" class="input" required />
+        </div>
+        <div class="form-field">
+          <label for="artEthnic">Dân tộc *</label>
+          <input type="text" id="artEthnic" class="input" required />
+        </div>
+        <div class="form-field">
+          <label for="artLangFamily">Nhóm ngôn ngữ</label>
+          <input type="text" id="artLangFamily" class="input" />
+        </div>
+        <div class="form-field full">
+          <label for="artRoom">Phòng trưng bày *</label>
+          <input type="text" id="artRoom" class="input" required />
+        </div>
+        <div class="form-field">
+          <label for="artEra">Niên đại</label>
+          <input type="text" id="artEra" class="input" />
+        </div>
+        <div class="form-field">
+          <label for="artMaterial">Chất liệu</label>
+          <input type="text" id="artMaterial" class="input" />
+        </div>
+        <div class="form-field">
+          <label for="artOrigin">Nguồn gốc / Địa danh</label>
+          <input type="text" id="artOrigin" class="input" />
+        </div>
+        <div class="form-field">
+          <label for="artDimensions">Kích thước</label>
+          <input type="text" id="artDimensions" class="input" />
+        </div>
+        <div class="form-field full">
+          <label for="artImageUrl">Hình ảnh hiện vật (URL hoặc tải ảnh lên)</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="artImageUrl" class="input" style="flex:1;" value="/static/images/artifacts/default.svg" />
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              Tải ảnh lên
+              <input type="file" id="artImageFile" accept=".jpg,.jpeg,.png,.webp,.svg" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="form-field full">
+          <label for="artShortDesc">Mô tả ngắn *</label>
+          <textarea id="artShortDesc" class="input" style="min-height:60px;" required></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="artNarration">Nội dung thuyết minh đầy đủ (văn bản đọc TTS) *</label>
+          <textarea id="artNarration" class="input" style="min-height:135px;" required></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="artHighlights">Điểm nổi bật (mỗi dòng 1 ý)</label>
+          <textarea id="artHighlights" class="input" style="min-height:68px;"></textarea>
+        </div>
+        <div class="form-field full" style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="artPublished" checked /> Hiển thị công khai cho du khách
+          </label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" id="btnCancelArtifactForm">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu hiện vật</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Quản lý Audio 3 miền & Bản thu âm thủ công -->
+<div class="modal-backdrop" id="audioManageModal" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 id="audioModalTitle">Quản lý Audio 3 miền</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseAudioModal">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px; color:var(--ink-muted); margin-top:0;">
+        Hệ thống tự động sinh giọng TTS theo nội dung văn bản, hoặc bạn có thể tải lên file ghi âm thật của nghệ nhân/thuyết minh viên cho từng vùng miền (sẽ được ưu tiên phát).
+      </p>
+      <div id="audioRegionsBody" style="display:grid; gap:10px;"></div>
+      <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnModalPregenerate">Tạo sẵn audio TTS cả 3 miền</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin.js?v=2"></script>
+{% endblock %}

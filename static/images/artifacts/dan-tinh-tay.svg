@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#E7D8C3"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6F3D1E"/>
+      <stop offset="50%" stop-color="#9B5B30"/>
+      <stop offset="100%" stop-color="#6F3D1E"/>
+    </linearGradient>
+    <radialGradient id="gourd" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D9944A"/>
+      <stop offset="70%" stop-color="#9A5422"/>
+      <stop offset="100%" stop-color="#5E2F10"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="320" cy="240" r="190" fill="none" stroke="#C4922B" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+  <!-- Tay pattern motif corners -->
+  <path d="M36 36h44v6H42v38h-6zM604 36h-44v6h38v38h6zM36 444h44v-6H42v-38h-6zM604 444h-44v-6h38v-38h6z" fill="#9E2A2B" opacity="0.55"/>
+  <!-- Dan Tinh body (tilted diagonal) -->
+  <g transform="translate(320 250) rotate(-32)">
+    <!-- Long neck -->
+    <rect x="-10" y="-220" width="20" height="260" rx="5" fill="url(#wood)" stroke="#3E1E0B" stroke-width="2"/>
+    <!-- Decorative headstock -->
+    <path d="M-12 -220 C-18 -245 0 -262 0 -262 C0 -262 18 -245 12 -220 Z" fill="#8C2626" stroke="#3E1E0B" stroke-width="2"/>
+    <!-- Tuning pegs -->
+    <circle cx="-22" cy="-205" r="6" fill="#C4922B" stroke="#3E1E0B" stroke-width="1.5"/>
+    <line x1="-16" y1="-205" x2="-8" y2="-205" stroke="#3E1E0B" stroke-width="3"/>
+    <circle cx="22" cy="-185" r="6" fill="#C4922B" stroke="#3E1E0B" stroke-width="1.5"/>
+    <line x1="8" y1="-185" x2="16" y2="-185" stroke="#3E1E0B" stroke-width="3"/>
+    <circle cx="-22" cy="-165" r="6" fill="#C4922B" stroke="#3E1E0B" stroke-width="1.5"/>
+    <line x1="-16" y1="-165" x2="-8" y2="-165" stroke="#3E1E0B" stroke-width="3"/>
+    <!-- Gourd resonator -->
+    <ellipse cx="0" cy="82" rx="78" ry="88" fill="url(#gourd)" stroke="#3E1E0B" stroke-width="3"/>
+    <ellipse cx="0" cy="82" rx="64" ry="74" fill="#E8C28E" stroke="#7A421C" stroke-width="2"/>
+    <!-- Rosette soundholes -->
+    <circle cx="0" cy="82" r="14" fill="#5E2F10"/>
+    <g fill="#5E2F10">
+      <circle cx="0" cy="54" r="5"/><circle cx="0" cy="110" r="5"/>
+      <circle cx="-28" cy="82" r="5"/><circle cx="28" cy="82" r="5"/>
+      <circle cx="-20" cy="62" r="4"/><circle cx="20" cy="62" r="4"/>
+      <circle cx="-20" cy="102" r="4"/><circle cx="20" cy="102" r="4"/>
+    </g>
+    <!-- Bridge -->
+    <rect x="-18" y="128" width="36" height="6" rx="2" fill="#4A2511"/>
+    <!-- 3 Silk Strings -->
+    <line x1="-5" y1="-205" x2="-5" y2="132" stroke="#F7E5B7" stroke-width="1.4"/>
+    <line x1="0" y1="-185" x2="0" y2="132" stroke="#F7E5B7" stroke-width="1.4"/>
+    <line x1="5" y1="-165" x2="5" y2="132" stroke="#F7E5B7" stroke-width="1.4"/>
+    <!-- Red tassel -->
+    <path d="M0 170 L-8 205 L0 198 L8 205 Z" fill="#9E2A2B"/>
+  </g>
+  <text x="320" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5A4638" letter-spacing="2">ĐÀN TÍNH · DÂN TỘC TÀY</text>
+</svg>

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}{{ artifact.name }} · Bảo tàng Văn hóa các dân tộc Việt Nam{% endblock %}
+
+{% block header_actions %}
+<a href="/" class="header-link">« Danh sách hiện vật</a>
+<a href="/admin" class="header-link">Quản trị</a>
+{% endblock %}
+
+{% block content %}
+<div class="profile-layout">
+  <!-- Cột trái: Ảnh & Thông tin hồ sơ hiện vật -->
+  <aside class="profile-left">
+    <div class="artifact-hero-img">
+      <img src="{{ artifact.image_url }}" alt="{{ artifact.name }}" />
+    </div>
+
+    <button type="button" class="btn btn-outline" id="btnOpenArtifactQr" style="width:100%;">Xem &amp; tải mã QR</button>
+
+    <div class="card-panel-boxed">
+      <div class="box-header">
+        <span>Thông tin hiện vật</span>
+      </div>
+      <div class="box-body">
+        <div class="specs-table">
+          <div class="spec-row">
+            <div class="spec-label">Mã kiểm kê</div>
+            <div class="spec-value">{{ artifact.code }}</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-label">Dân tộc</div>
+            <div class="spec-value">{{ artifact.ethnic_group }}</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-label">Phòng</div>
+            <div class="spec-value">{{ artifact.gallery_room }}</div>
+          </div>
+          {% if artifact.language_family %}
+          <div class="spec-row">
+            <div class="spec-label">Ngôn ngữ</div>
+            <div class="spec-value">{{ artifact.language_family }}</div>
+          </div>
+          {% endif %}
+          {% if artifact.era %}
+          <div class="spec-row">
+            <div class="spec-label">Niên đại</div>
+            <div class="spec-value">{{ artifact.era }}</div>
+          </div>
+          {% endif %}
+          {% if artifact.material %}
+          <div class="spec-row">
+            <div class="spec-label">Chất liệu</div>
+            <div class="spec-value">{{ artifact.material }}</div>
+          </div>
+          {% endif %}
+          {% if artifact.origin %}
+          <div class="spec-row">
+            <div class="spec-label">Nguồn gốc</div>
+            <div class="spec-value">{{ artifact.origin }}</div>
+          </div>
+          {% endif %}
+          {% if artifact.dimensions %}
+          <div class="spec-row">
+            <div class="spec-label">Kích thước</div>
+            <div class="spec-value">{{ artifact.dimensions }}</div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cột phải: Tiêu đề, Trình phát 3 miền, Văn bản thuyết minh -->
+  <div class="profile-right">
+    <section class="card-panel">
+      <div style="font-size:11.5px; margin-bottom:4px;">
+        <a href="/">« Quay lại danh sách</a>
+      </div>
+      <h1 style="font-size:19px; line-height:1.3; margin:0 0 4px; color:var(--ink);">{{ artifact.name }}</h1>
+      <div class="artifact-subline">
+        <span>{{ artifact.ethnic_group }}</span>
+        <span>·</span>
+        <span>{{ artifact.gallery_room }}</span>
+        <span>·</span>
+        <span id="viewCountBadge">{{ artifact.view_count }} lượt nghe</span>
+      </div>
+      <p style="margin:0; font-size:13px; color:var(--ink-body);">{{ artifact.short_desc }}</p>
+    </section>
+
+    <section class="card-panel-boxed" id="audioPlayerRoot" data-slug="{{ artifact.slug }}">
+      <div class="box-header">
+        <span>Nghe thuyết minh (Giọng nữ 3 miền)</span>
+        <span class="badge badge-success" id="audioSourceBadge" style="display:none;">Sẵn sàng</span>
+      </div>
+      <div class="box-body">
+        <div class="region-grid" role="radiogroup" aria-label="Chọn giọng vùng miền">
+          <button type="button" class="region-btn active" data-region="north">
+            <span class="reg-title">Miền Bắc</span>
+            <span class="reg-sub">Hà Nội</span>
+          </button>
+          <button type="button" class="region-btn" data-region="central">
+            <span class="reg-title">Miền Trung</span>
+            <span class="reg-sub">Huế</span>
+          </button>
+          <button type="button" class="region-btn" data-region="south">
+            <span class="reg-title">Miền Nam</span>
+            <span class="reg-sub">TP.HCM</span>
+          </button>
+        </div>
+
+        <div class="audio-controls-box">
+          <div class="audio-top-row">
+            <button type="button" class="play-btn-circle" id="btnPlayPause" aria-label="Phát hoặc tạm dừng thuyết minh">
+              <svg id="iconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <svg id="iconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <div class="audio-status-meta">
+              <div class="audio-voice-name" id="voiceNameDisplay">Nhấn Phát để nghe giọng Miền Bắc</div>
+              <div class="audio-provider-line" id="providerLineDisplay">Chọn Miền Bắc, Miền Trung hoặc Miền Nam</div>
+            </div>
+            <div class="eq-bars" id="eqBars" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div class="progress-row">
+            <span id="timeCurrent">0:00</span>
+            <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="0" step="0.1" aria-label="Tiến độ âm thanh" />
+            <span id="timeTotal">0:00</span>
+          </div>
+
+          <div class="audio-bottom-row">
+            <div class="mini-ctrl-group">
+              <button type="button" class="dark-pill-btn" id="btnSeekBack">-10 giây</button>
+              <button type="button" class="dark-pill-btn" id="btnSeekForward">+10 giây</button>
+            </div>
+            <div class="mini-ctrl-group" id="speedGroup">
+              <button type="button" class="dark-pill-btn" data-rate="0.85">0.85x</button>
+              <button type="button" class="dark-pill-btn active" data-rate="1">1.0x</button>
+              <button type="button" class="dark-pill-btn" data-rate="1.25">1.25x</button>
+            </div>
+          </div>
+        </div>
+
+        <audio id="nativeAudio" preload="none"></audio>
+        <div class="notice-banner" id="ttsNoticeBox" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section class="card-panel-boxed">
+      <div class="box-header">
+        <span>Nội dung thuyết minh</span>
+        <div style="display:flex; gap:4px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnFontSmaller" title="Giảm cỡ chữ">A-</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnFontLarger" title="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+      <div class="box-body">
+        <div class="narration-body" id="narrationTextEl">{{ artifact.narration_text }}</div>
+        {% if artifact.highlights %}
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-divider);">
+          <strong style="font-size:12px;">Điểm nổi bật:</strong>
+          <ul class="highlights-list">
+            {% for h in artifact.highlights %}
+            <li>{{ h }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if related %}
+    <section class="card-panel-boxed">
+      <div class="box-header">
+        <span>Hiện vật liên quan</span>
+      </div>
+      <div class="artifact-grid">
+        {% for item in related %}
+        <article class="artifact-card">
+          <a href="/artifact/{{ item.slug }}" class="artifact-thumb" style="width:90px; height:68px;">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy" />
+          </a>
+          <div class="artifact-body">
+            <h3 style="font-size:13px;"><a href="/artifact/{{ item.slug }}">{{ item.name }}</a></h3>
+            <div class="artifact-ethnic-line">{{ item.ethnic_group }}</div>
+            <div><a href="/artifact/{{ item.slug }}" class="btn btn-outline btn-sm">Nghe thuyết minh</a></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Modal Mã QR của hiện vật -->
+<div class="modal-backdrop" id="artifactQrModal" aria-hidden="true">
+  <div class="modal-dialog" style="text-align:center;">
+    <div class="modal-header">
+      <h3>Mã QR: {{ artifact.name }}</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseArtifactQr">Đóng</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11.5px; color:var(--ink-muted); margin-top:0;">URL: <code>{{ share_url }}</code></p>
+      <div style="display:flex; justify-content:center; margin:10px 0;">
+        <img src="/api/artifacts/{{ artifact.slug }}/qr?framed=1" alt="Thẻ mã QR {{ artifact.name }}" style="width:270px; border:1px solid var(--border-input);" />
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <a href="/api/artifacts/{{ artifact.slug }}/qr?framed=1&download=1" class="btn btn-primary btn-sm">Tải thẻ QR</a>
+        <a href="/api/artifacts/{{ artifact.slug }}/qr?download=1" class="btn btn-outline btn-sm">Tải ảnh QR gốc</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/artifact.js"></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.db-journal
+.env
+.pytest_cache/
+static/audio_cache/*.mp3
+static/audio_cache/*.wav
+static/audio_cache/*.tmp
+static/uploads/*
+!static/uploads/.gitkeep
+!static/audio_cache/.gitkeep

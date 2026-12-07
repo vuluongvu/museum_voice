@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập Quản trị · Bảo tàng Văn hóa các dân tộc Việt Nam{% endblock %}
+
+{% block header_actions %}
+<a href="/" class="header-link">« Về trang khách tham quan</a>
+{% endblock %}
+
+{% block content %}
+<div class="card-panel-boxed" style="max-width:400px; margin:36px auto;">
+  <div class="box-header">
+    <h1 style="font-size:13.5px; margin:0;">Đăng nhập hệ thống</h1>
+  </div>
+  <div class="box-body">
+    <p style="font-size:12px; color:var(--ink-muted); margin:0 0 12px;">
+      Cổng Quản trị Bảo tàng — quản lý hiện vật, giọng đọc 3 miền và mã QR.
+    </p>
+
+    <form id="loginForm" style="display:grid; gap:10px;">
+      <div class="form-field">
+        <label for="username">Tên đăng nhập</label>
+        <input type="text" id="username" class="input" value="admin" required autocomplete="username" />
+      </div>
+      <div class="form-field">
+        <label for="password">Mật khẩu</label>
+        <input type="password" id="password" class="input" required autocomplete="current-password" />
+      </div>
+      <div id="loginError" style="display:none; color:var(--danger); font-size:12px; font-weight:600;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("loginError");
+    errEl.style.display = "none";
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const resp = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    if (resp.ok) {
+      window.location.href = "/admin";
+    } else {
+      const data = await resp.json().catch(() => ({}));
+      errEl.textContent = data.detail || "Đăng nhập thất bại.";
+      errEl.style.display = "block";
+    }
+  });
+</script>
+{% endblock %}

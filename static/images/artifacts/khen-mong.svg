@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#E4D6C1"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6C37B"/>
+      <stop offset="100%" stop-color="#B08135"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <path d="M36 36h44v6H42v38h-6zM604 36h-44v6h38v38h6zM36 444h44v-6H42v-38h-6zM604 444h-44v-6h38v-38h6z" fill="#24425A" opacity="0.55"/>
+  <!-- Hmong Khen (6 curved bamboo pipes through wooden windchest) -->
+  <g transform="translate(320 235) rotate(-10)">
+    <!-- 6 Bamboo Pipes -->
+    <rect x="-210" y="-42" width="420" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <rect x="-185" y="-26" width="380" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <rect x="-155" y="-10" width="340" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <rect x="-135" y="6" width="305" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <rect x="-110" y="22" width="265" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <rect x="-90" y="38" width="225" height="11" rx="5" fill="url(#bamboo)" stroke="#5E4014" stroke-width="1.6"/>
+    <!-- Wooden windchest + mouthpiece -->
+    <path d="M-30 -62 C25 -66 55 -30 55 8 C55 46 25 70 -30 66 L-120 26 L-120 4 Z" fill="#6F3D1E" stroke="#3B1E0C" stroke-width="2.5"/>
+    <!-- Peach bark bindings -->
+    <rect x="-5" y="-62" width="12" height="128" rx="4" fill="#9E2A2B" opacity="0.85"/>
+    <rect x="16" y="-58" width="10" height="120" rx="4" fill="#C4922B" opacity="0.85"/>
+    <!-- Mouthpiece tip -->
+    <rect x="-136" y="7" width="20" height="16" rx="4" fill="#D5A65A" stroke="#3B1E0C" stroke-width="2"/>
+  </g>
+  <text x="320" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5A4638" letter-spacing="2">KHÈN MÔNG SÁU ỐNG</text>
+</svg>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In bảng Mã QR trưng bày · Bảo tàng Văn hóa các dân tộc Việt Nam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; border-radius: 0; }
+    body { font-family: "Poppins", "Be Vietnam Pro", sans-serif; margin: 0; padding: 18px; background: #ffffff; color: #1c1e21; font-size: 13px; }
+    .toolbar { max-width: 960px; margin: 0 auto 16px; padding-bottom: 10px; border-bottom: 1px solid #d8dfea; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 6px 14px; border: 1px solid #1d4088; background: #3b5998; color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; text-decoration: none; }
+    .btn-outline { background: #f5f6f7; color: #1c1e21; border-color: #bdc7d8; }
+    .grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .qr-sheet-card { background: #fff; border: 2px solid #3b5998; padding: 12px; text-align: center; page-break-inside: avoid; }
+    .qr-sheet-card img { width: 100%; max-width: 250px; margin: 0 auto; display: block; }
+    .qr-url { font-size: 11px; color: #666666; word-break: break-all; margin-top: 6px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; }
+      .grid { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <strong style="font-size:16px; color:#3b5998;">Bảng in Mã QR trưng bày tại Bảo tàng</strong>
+      <div style="font-size:12px; color:#666666;">URL gốc: <code>{{ base_url }}</code></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <a href="/admin" class="btn btn-outline">« Quay lại Quản trị</a>
+      <button type="button" class="btn" onclick="window.print()">In trang này (Ctrl + P)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    {% for item in artifacts %}
+    <div class="qr-sheet-card">
+      <img src="/api/artifacts/{{ item.slug }}/qr?framed=1" alt="Thẻ QR {{ item.name }}" />
+      <div class="qr-url">{{ base_url }}/artifact/{{ item.slug }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

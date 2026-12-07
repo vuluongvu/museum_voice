@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Không tìm thấy hiện vật · Bảo tàng Văn hóa các dân tộc Việt Nam{% endblock %}
+
+{% block content %}
+<div class="card-panel-boxed" style="max-width:500px; margin:36px auto; text-align:center;">
+  <div class="box-header" style="justify-content:center;">
+    <span>404 · Không tìm thấy</span>
+  </div>
+  <div class="box-body">
+    <h1 style="font-size:16px; margin:0 0 8px;">Hiện vật chưa sẵn sàng hoặc mã QR không hợp lệ</h1>
+    <p style="color:var(--ink-muted); margin-bottom:14px;">
+      Không tìm thấy hiện vật ứng với mã <strong>{{ slug }}</strong>. Vui lòng quay lại danh sách để chọn hiện vật khác.
+    </p>
+    <a href="/" class="btn btn-primary">Về trang chủ Bảo tàng</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#E7D8C3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <path d="M36 36h44v6H42v38h-6zM604 36h-44v6h38v38h6zM36 444h44v-6H42v-38h-6zM604 444h-44v-6h38v-38h6z" fill="#9E2A2B" opacity="0.65"/>
+  <!-- Red Dao Headdress -->
+  <path d="M230 120 C230 68 410 68 410 120 L395 148 L245 148 Z" fill="#B8292B" stroke="#6E1416" stroke-width="2.5"/>
+  <path d="M248 108 H392" stroke="#F4D37C" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Red tassels -->
+  <g fill="#C93335">
+    <circle cx="242" cy="148" r="6"/><circle cx="398" cy="148" r="6"/>
+    <path d="M237 152 L233 190 L242 184 L250 190 Z"/>
+    <path d="M393 152 L389 190 L398 184 L406 190 Z"/>
+  </g>
+  <!-- Indigo Coat with Red Lapel & Embroidered Panels -->
+  <path d="M260 154 L185 210 L212 245 L252 215 L242 385 L398 385 L388 215 L428 245 L455 210 L380 154 Z" fill="#1D2E42" stroke="#0F1824" stroke-width="2.5"/>
+  <!-- Red collar & front trim -->
+  <path d="M286 154 L320 265 L354 154 L336 154 L320 225 L304 154 Z" fill="#B8292B"/>
+  <!-- Silver coins & bells on chest -->
+  <g fill="#E6EAEF" stroke="#7A8694" stroke-width="1.5">
+    <circle cx="305" cy="215" r="7"/><circle cx="335" cy="215" r="7"/>
+    <circle cx="320" cy="240" r="8"/><circle cx="300" cy="252" r="6"/><circle cx="340" cy="252" r="6"/>
+  </g>
+  <!-- Embroidered geometric border -->
+  <rect x="255" y="340" width="130" height="36" fill="#2A4059" stroke="#C93335" stroke-width="2"/>
+  <path d="M265 358 L280 346 L295 358 L310 346 L325 358 L340 346 L355 358 L370 346 L380 358" fill="none" stroke="#F4D37C" stroke-width="2.5"/>
+  <text x="320" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#5A4638" letter-spacing="2">TRANG PHỤC PHỤ NỮ DAO ĐỎ</text>
+</svg>
